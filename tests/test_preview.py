@@ -53,3 +53,14 @@ def test_preview_application_no_content_type_bytes():
         "text": "just éà bytes",
         "content_type": "",
     }
+
+
+@pytest.mark.preview
+@pytest.mark.parametrize(
+    "content_type",
+    ['text/plain; charset="iso-8859-1"', "text/plain; Charset=iso-8859-1"],
+)
+def test_preview_uses_declared_charset(content_type):
+    body = generate_preview("café".encode("iso-8859-1"), content_type, "")
+
+    assert body == {"text": "café", "content_type": content_type}

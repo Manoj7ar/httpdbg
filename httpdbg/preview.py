@@ -5,7 +5,7 @@ def parse_content_type(content_type: str) -> tuple[str, dict[str, str]]:
     for directive in s[1:]:
         sp = directive.split("=")
         if len(sp) == 2:
-            directives[sp[0].strip()] = sp[1].strip()
+            directives[sp[0].strip().lower()] = sp[1].strip()
     return media_type, directives
 
 
